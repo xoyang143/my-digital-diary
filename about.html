@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | My Digital Diary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="about-page">
+
+    <!-- NAVIGATION -->
+    <header class="main-header">
+        <a href="index.html" class="site-name">MY DIGITAL DIARY</a>
+
+        <nav class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="journey.html">MY JOURNEY</a>
+            <a href="ojt.html">OJT</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+    </header>
+
+    <!-- ABOUT CONTENT -->
+    <main class="about-container">
+
+        <div class="about-photo">
+            <img src="images/welcome.png" alt="My portrait">
+        </div>
+
+        <section class="about-content">
+
+            <!-- MUSIC PLAYER -->
+            <div class="ipod-player">
+                <div class="ipod-screen">
+                    <div id="songTitle">MY PLAYLIST ♡</div>
+                    <div id="songArtist">Select a song</div>
+                    <div id="musicStatus">PAUSED</div>
+                </div>
+
+                <div class="ipod-controls">
+                    <button id="prevSong" aria-label="Previous song">⏮</button>
+                    <button id="playSong" aria-label="Play music">▶</button>
+                    <button id="nextSong" aria-label="Next song">⏭</button>
+                </div>
+
+                <audio id="audioPlayer"></audio>
+            </div>
+
+            <!-- INTRODUCTION -->
+            <div class="about-text">
+                <p>
+                    HI! I'M IYA ELLA MARIE A. MINGO, A COMPUTER
+                    SCIENCE STUDENT PASSIONATE ABOUT LEARNING,
+                    EXPLORING TECHNOLOGY, AND DISCOVERING NEW
+                    OPPORTUNITIES ALONG THE WAY.
+                </p>
+
+                <p>
+                    WELCOME TO MY LITTLE CORNER OF THE INTERNET!
+                    THIS WEBSITE IS ALL ABOUT ME, MY EXPERIENCES,
+                    AND MY JOURNEY THROUGHOUT COLLEGE AS I
+                    NAVIGATE THE EXCITING YET CHALLENGING WORLD
+                    OF COMPUTER SCIENCE.
+                </p>
+
+                <a href="journey.html" class="journey-link">
+                    GO TO MY JOURNEY &gt;
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const songs = [
+            {
+                title: "Wildest Dreams",
+                artist: "Taylor Swift",
+                file: "music/wildest-dreams.mp3"
+            },
+            {
+                title: "About You",
+                artist: "The 1975",
+                file: "music/about-you.mp3"
+            }
+        ];
+
+        let currentSong = 0;
+
+        const audio = document.getElementById("audioPlayer");
+        const playButton = document.getElementById("playSong");
+        const title = document.getElementById("songTitle");
+        const artist = document.getElementById("songArtist");
+        const status = document.getElementById("musicStatus");
+
+        function loadSong(index) {
+            currentSong = index;
+            audio.src = songs[index].file;
+            title.textContent = songs[index].title;
+            artist.textContent = songs[index].artist;
+            status.textContent = "READY TO PLAY";
+            playButton.textContent = "▶";
+        }
+
+        function playMusic() {
+            audio.play().then(() => {
+                playButton.textContent = "Ⅱ";
+                status.textContent = "NOW PLAYING ♫";
+            }).catch(() => {
+                status.textContent = "CHECK MUSIC FILE";
+            });
+        }
+
+        playButton.addEventListener("click", () => {
+            if (audio.paused) {
+                if (!audio.src) loadSong(currentSong);
+                playMusic();
+            } else {
+                audio.pause();
+                playButton.textContent = "▶";
+                status.textContent = "PAUSED";
+            }
+        });
+
+        document.getElementById("nextSong").addEventListener("click", () => {
+            loadSong((currentSong + 1) % songs.length);
+            playMusic();
+        });
+
+        document.getElementById("prevSong").addEventListener("click", () => {
+            loadSong((currentSong - 1 + songs.length) % songs.length);
+            playMusic();
+        });
+
+        audio.addEventListener("ended", () => {
+            loadSong((currentSong + 1) % songs.length);
+            playMusic();
+        });
+
+        loadSong(0);
+    </script>
+
+</body>
+</html>
