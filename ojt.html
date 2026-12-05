@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My OJT Diary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="ojt-page">
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <a href="index.html" class="site-name">MY DIGITAL DIARY</a>
+
+        <nav class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="journey.html">MY JOURNEY</a>
+            <a href="ojt.html">OJT</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+    </header>
+
+    <main class="ojt-main">
+
+        <!-- CLOSED NOTEBOOK COVER -->
+        <div id="closedCover" class="closed-cover">
+            <img src="images/ojt-cover.png" alt="My OJT Diary Cover">
+            <p>CLICK TO OPEN MY OJT DIARY ♡</p>
+        </div>
+
+        <!-- OPEN NOTEBOOK -->
+        <section id="openBook" class="open-book hidden">
+
+            <div class="notebook-stage">
+
+                <!-- NOTEBOOK BACKGROUND -->
+                <img
+                    src="images/ojt-open.png"
+                    class="notebook-background"
+                    alt="Open pink notebook"
+                >
+
+                <!-- FLIPBOOK CONTAINER -->
+                <div class="flipbook-container">
+
+                    <div id="flipbook">
+
+                        <!-- PAGE 1: BLANK LEFT PAGE -->
+                        <div class="page blank-page"></div>
+
+                        <!-- PAGE 2: WELCOME -->
+                        <div class="page image-page">
+                            <img src="images/ojt-welcome.png"
+                                 alt="Welcome to My OJT Journey">
+                        </div>
+
+                        <!-- PAGE 3: STAGE 1 -->
+                        <div class="page image-page">
+                            <img src="images/ojt-page4.png" alt="Stage 1">
+                        </div>
+
+                        <!-- PAGE 4: PINNING CEREMONY -->
+                        <div class="page image-page">
+                            <img src="images/ojt-page3.png" alt="Pinning Ceremony">
+                        </div>
+
+                        <!-- PAGE 5: DAILY OJT MEMORIES -->
+                        <div class="page image-page">
+                            <img src="images/ojt-page5.png" alt="Daily OJT Memories">
+                        </div>
+
+                        <!-- PAGE 6: STAGE 2 -->
+                        <div class="page image-page">
+                            <img src="images/ojt-page6.png" alt="Stage 2">
+                        </div>
+
+                        <!-- PAGE 7: SPA DAY -->
+                        <div class="page image-page">
+                            <img src="images/ojt-page7.png" alt="Spa Day">
+                        </div>
+
+                        <!-- PAGE 8: STAGE 3 -->
+                        <div class="page image-page">
+                            <img src="images/ojt-page8.png" alt="Stage 3">
+                        </div>
+
+                        <!-- PAGE 9: REFLECTION -->
+                        <div class="page image-page">
+                            <img src="images/ojt-page9.png" alt="OJT Reflection">
+                        </div>
+
+                        <!-- PAGE 10: FINAL REFLECTION -->
+                        <div class="page image-page">
+                            <img src="images/ojt-page10.png" alt="Final Reflection">
+                        </div>
+
+                        <!-- PAGE 11: LAST BLANK PAGE -->
+                        <div class="page blank-page"></div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE CONTROLS -->
+            <div class="flipbook-controls">
+                <button id="prevBtn" type="button">← PREVIOUS</button>
+
+                <span id="pageCount">PAGE 1 / 11</span>
+
+                <button id="nextBtn" type="button">NEXT →</button>
+            </div>
+
+            <!-- CLOSE NOTEBOOK -->
+            <button id="closeBook" class="close-book" type="button">
+                CLOSE NOTEBOOK ✕
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- PAGE FLIP LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+    <!-- OJT JAVASCRIPT -->
+    <script src="ojt.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1103 @@
+
+/* GOOGLE FONTS */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Oswald:wght@300;400&display=swap');
+
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F9E9EE;
+    color: #292323;
+    font-family: 'Roboto Mono', monospace;
+}
+
+
+
+
+/* NAVIGATION */
+
+.main-header {
+    width: 100%;
+    min-height: 90px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-name {
+    color: #292323;
+    text-decoration: none;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #292323;
+    font-size: 15px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #C77E98;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .main-header {
+        min-height: auto;
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .site-name {
+        font-size: 17px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+}
+
+
+
+/* HOMEPAGE LAYOUT */
+
+.home-hero {
+    min-height: calc(100vh - 65px);
+
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+
+    align-items: center;
+    justify-items: center;
+
+    padding: 30px 6%;
+    gap: 20px;
+}
+
+
+/* LEFT INTRODUCTION */
+
+.intro {
+    text-align: center;
+    max-width: 260px;
+}
+
+.intro-label {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.intro h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: #765D32;
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+
+.intro-description {
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+
+/* CENTER PORTRAIT */
+
+.portrait {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.portrait img {
+    width: 100%;
+    max-width: 380px;
+    height: 430px;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+}
+
+
+/* RIGHT EXPLORE LINK */
+
+.explore {
+    text-align: center;
+}
+
+.explore a {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: clamp(28px, 3.5vw, 43px);
+    line-height: 1.2;
+
+    color: #765D32;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+
+    transition: 0.3s;
+}
+
+.explore a:hover {
+    color: #C77E98;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .main-header {
+        height: auto;
+        padding: 20px 5%;
+
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home-hero {
+        grid-template-columns: 1fr;
+        padding: 35px 20px;
+        gap: 25px;
+    }
+
+    .intro {
+        order: 1;
+    }
+
+    .portrait {
+        order: 2;
+    }
+
+    .portrait img {
+        max-width: 320px;
+        height: 350px;
+    }
+
+    .explore {
+        order: 3;
+        padding-bottom: 30px;
+    }
+
+    .explore a {
+        font-size: 32px;
+    }
+
+}
+/* =================================
+   MY JOURNEY GALLERY
+================================= */
+
+.my-journey {
+    min-height: calc(100vh - 80px);
+    background-color: #F9E9EE;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 3%;
+}
+
+
+.journey-gallery {
+    width: 100%;
+    max-width: 1400px;
+
+    height: calc(100vh - 80px);
+    min-height: 650px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    align-items: center;
+    position: relative;
+
+    background-image: url("images/Flair.webp.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+}
+
+.year-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    text-decoration: none;
+    color: #765D32;
+
+    padding: 20px 10px;
+
+    transition: transform 0.3s ease;
+}
+
+.year-card:hover {
+    transform: translateY(-8px);
+}
+
+.photo-frame {
+    width: 170px;
+    height: 210px;
+
+    padding: 0;
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+
+    margin-bottom: 18px;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.year-card p {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 18px;
+
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+
+    margin: 0;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+
+    .my-journey {
+        padding: 40px 5%;
+    }
+
+    .journey-gallery {
+        min-height: auto;
+        grid-template-columns: repeat(2, 1fr);
+        background-image: none;
+        gap: 35px 10px;
+    }
+
+    .photo-frame {
+        width: 120px;
+        height: 150px;
+    }
+
+    .year-card p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .photo-frame {
+        width: 100px;
+        height: 130px;
+    }
+
+}
+
+/* =================================
+   MY JOURNEY - SIZE & SPACING UPDATE
+================================= */
+
+.journey-gallery {
+    width: 100%;
+    max-width: 1500px;
+    height: calc(100vh - 80px);
+    min-height: 650px;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    background-size: 100% 100%;
+    background-position: center;
+}
+
+.year-card {
+    padding: 20px 15px;
+}
+
+/* Slightly larger original framed photos */
+.photo-frame {
+    width: 185px;
+    height: 225px;
+
+    margin-bottom: 20px;
+}
+
+.photo-frame img {
+    object-fit: contain;
+}
+
+/* Year labels */
+.year-card p {
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .journey-gallery {
+        height: auto;
+        min-height: auto;
+        grid-template-columns: repeat(2, 1fr);
+        background-image: none;
+        gap: 35px 15px;
+    }
+
+    .photo-frame {
+        width: 135px;
+        height: 170px;
+    }
+
+    .year-card p {
+        font-size: 15px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+    .photo-frame {
+        width: 115px;
+        height: 145px;
+    }
+}
+
+
+/* YEAR STORY PAGE */
+
+.year-page {
+    background: #F9E9EE;
+    min-height: 100vh;
+}
+
+.year-content {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.back-link {
+    color: #704C5A;
+    text-decoration: none;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+}
+
+.year-content h1 {
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+    color: #704C5A;
+    margin: 25px 0 5px;
+}
+
+.year-subtitle {
+    text-align: center;
+    font-family: 'Roboto Mono', monospace;
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: #9B7180;
+    margin-bottom: 40px;
+}
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.story-photo {
+    text-align: center;
+}
+
+.story-photo img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    object-fit: contain;
+}
+
+.story-text {
+    color: #604653;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.story-text h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.story-text h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+.signature {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.year-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin: 55px 0 30px;
+}
+
+.year-navigation a {
+    color: #704C5A;
+    text-decoration: none;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+    border-bottom: 1px solid #704C5A;
+    padding-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .story-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .story-photo img {
+        max-width: 280px;
+    }
+
+    .year-content h1 {
+        font-size: 32px;
+    }
+
+    .story-text {
+        font-size: 12px;
+    }
+}
+
+
+/* ===== 1ST YEAR PHOTO FRAME ===== */
+
+.story-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.photo-container {
+    position: relative;
+    width: 350px;
+    height: 400px;
+    flex-shrink: 0;
+    margin: 0 auto;
+}
+
+/* ACTUAL PHOTO */
+.photo-container .year-photo {
+    position: absolute;
+    width: 57%;
+    height: 66%;
+    top: 17%;
+    left: 21.5%;
+    object-fit: cover;
+    z-index: 1;
+    display: block;
+}
+
+/* VINTAGE FRAME OVERLAY */
+.photo-container .vintage-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* SLIDESHOW BUTTONS */
+.photo-controls {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 350px;
+    margin-top: 15px;
+    z-index: 3;
+}
+
+.photo-controls button {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #71535e;
+    color: #71535e;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 4px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.photo-controls button:hover {
+    color: #c1849c;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .photo-container {
+        width: 280px;
+        height: 330px;
+    }
+
+    .photo-controls {
+        width: 280px;
+    }
+}
+
+/* CONTACT PAGE */
+
+.contact-page {
+    background-color: #f8e9ee;
+    min-height: 100vh;
+}
+
+.contact-content {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    position: relative;
+}
+
+
+.contact-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(90px);
+}
+
+
+.contact-photo {
+    width: 400px;
+    height: 800px;
+    object-fit: contain;
+}
+
+.contact-quote {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: #292323;
+    text-align: center;
+    line-height: 1.2;
+    margin-top: -65px;
+    position: relative;
+    z-index: 2;
+}
+.contact-details {
+    text-align: center;
+    margin-left: auto;
+    margin-right: 3%;
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    color: #171313;
+}
+
+.contact-details p {
+    margin: 5px 0;
+}
+
+
+
+.contact-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.contact-decoration img {
+    width: 400px;
+    height: 800px;
+    max-width: none;
+    object-fit: contain;
+    display: block;
+    transform: scale(1.5);
+    transform-origin: center;
+}
+
+
+
+
+/* MOBILE CONTACT PAGE */
+
+@media (max-width: 768px) {
+
+    .contact-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: calc(100vh - 90px);
+        width: 100%;
+        padding: 35px 15px;
+        gap: 20px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .contact-left {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transform: none;
+    }
+
+    .contact-photo {
+        width: 300px;
+        height: 280px;
+        object-fit: contain;
+    }
+
+  .contact-quote {
+    margin-top: 0;
+}
+
+    .contact-details {
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        font-size: 15px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-details p {
+        margin: 5px 0;
+    }
+
+    .contact-decoration {
+        width: 100%;
+        height: 220px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .contact-decoration img {
+        width: 180px !important;
+        height: 350px !important;
+        max-width: 100% !important;
+        object-fit: contain;
+        transform: none;
+    }
+
+}
+/* KEEP NAVIGATION CLICKABLE */
+
+.main-header {
+    position: relative;
+    z-index: 1000;
+}
+
+.nav-links {
+    position: relative;
+    z-index: 1001;
+}
+
+.nav-links a {
+    position: relative;
+    z-index: 1002;
+    pointer-events: auto;
+}
+
+/* TELEPHONE SHOULD NOT BLOCK OTHER ELEMENTS */
+
+.contact-decoration {
+    pointer-events: none;
+}
+
+
+/* FORCE MOVE CONTACT QUOTE UP */
+
+.contact-left .contact-quote {
+    position: relative !important;
+    top: -140px !important;
+    margin-top: 0 !important;
+    transform: none !important;
+}
+
+/* MOBILE POSITION */
+@media (max-width: 768px) {
+    .contact-left .contact-quote {
+        top: 0 !important;
+    }
+}
+
+
+
+/* =========================
+   OJT DIARY
+========================= */
+
+.ojt-page {
+    background: #f9e9ef;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.ojt-main {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 15px 35px;
+}
+
+/* CLOSED COVER */
+
+.closed-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    cursor: pointer;
+    animation: coverAppear 0.8s ease;
+}
+
+.closed-cover img {
+    width: min(340px, 75vw);
+    max-height: 65vh;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.closed-cover img:hover {
+    transform: scale(1.04);
+}
+
+.closed-cover p {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #795563;
+}
+
+/* OPEN BOOK */
+
+.hidden {
+    display: none !important;
+}
+
+.open-book {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* NOTEBOOK BACKGROUND */
+
+.notebook-stage {
+    position: relative;
+    width: min(1100px, 96vw);
+    aspect-ratio: 2048 / 1447;
+    margin: 0 auto;
+}
+
+.notebook-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* FLIPBOOK POSITION */
+
+.flipbook-container {
+    position: absolute;
+    width: 86%;
+    height: 82%;
+    top: 9%;
+    left: 7%;
+    z-index: 2;
+}
+
+#flipbook {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+}
+
+/* PAGES */
+
+#flipbook .page {
+    background: #fffdf8;
+    color: #55464a;
+    overflow: hidden;
+    padding: 25px;
+    font-family: Georgia, serif;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* IMAGE PAGE */
+
+#flipbook .image-page {
+    padding: 0 !important;
+    overflow: hidden;
+    background: transparent;
+    border: none;
+}
+
+#flipbook .image-page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+/* EMPTY PAGE */
+
+#flipbook .empty-page {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* TEXT PAGES */
+
+#flipbook .page h2 {
+    color: #a66f83;
+    font-size: 20px;
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+#flipbook .page p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* BACK COVER */
+
+#flipbook .cover-page {
+    background: #f5dce5;
+}
+
+/* CONTROLS */
+
+.flipbook-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: #795563;
+}
+
+.flipbook-controls button {
+    background: #f3d5df;
+    border: 1px solid #d9a1b5;
+    border-radius: 25px;
+    padding: 10px 18px;
+    color: #795563;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.flipbook-controls button:hover {
+    background: #e9bfd0;
+}
+
+.close-book {
+    margin-top: 10px;
+    border: none;
+    background: transparent;
+    color: #795563;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* ANIMATION */
+
+@keyframes coverAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   MOBILE OJT DIARY
+========================= */
+
+@media (max-width: 768px) {
+
+    .ojt-main {
+        min-height: calc(100vh - 80px);
+        padding: 25px 10px 35px;
+    }
+
+    .open-book {
+        width: 100%;
+    }
+
+    /* Hide the open notebook background on mobile */
+    .notebook-stage {
+        width: 100%;
+        aspect-ratio: auto;
+        margin: 0 auto;
+    }
+
+    .notebook-background {
+        display: none;
+    }
+
+    /* Show only one page */
+    .flipbook-container {
+        position: relative;
+        width: min(86vw, 380px);
+        height: min(118vw, 520px);
+        margin: 0 auto;
+        top: auto;
+        left: auto;
+    }
+
+    #flipbook {
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+    }
+
+    #flipbook .page {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        padding: 0;
+        background: #fffdf8;
+        border: 1px solid #eadde0;
+        box-sizing: border-box;
+    }
+
+    #flipbook .image-page {
+        padding: 0 !important;
+    }
+
+    #flipbook .image-page img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+    }
+
+    .flipbook-controls {
+        gap: 10px;
+        margin-top: 18px;
+        font-size: 10px;
+    }
+
+    .flipbook-controls button {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .close-book {
+        margin-top: 12px;
+        font-size: 10px;
+    }
+
+    .closed-cover img {
+        width: min(300px, 78vw);
+    }
+}
+
+
+/* OJT CANVA IMAGE PAGES */
+
+#flipbook .image-page {
+    padding: 0 !important;
+    margin: 0;
+    overflow: hidden;
+    background: #fffdf8;
+    box-sizing: border-box;
+}
+
+#flipbook .image-page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+#flipbook .blank-page {
+    background: #fffdf8 !important;
+    padding: 0 !important;
+    border: 1px solid #eadde0;
+    box-sizing: border-box;
+}
