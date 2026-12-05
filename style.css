@@ -1619,3 +1619,145 @@ body {
         font-size: 25px;
     }
 }
+
+/* =========================================
+   CONTACT PAGE - MOBILE FIX
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+
+    body.contact-page {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        font-size: 14px;
+    }
+
+    .contact-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 20px 18px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 18px !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    .contact-left {
+        width: 100% !important;
+        transform: none !important;
+    }
+
+    .contact-photo {
+        width: min(260px, 75vw) !important;
+        height: 260px !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+    }
+
+    .contact-quote {
+        position: static !important;
+        top: auto !important;
+        margin: 0 !important;
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+        text-align: center !important;
+    }
+
+    .contact-details {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 5px !important;
+        font-size: 14px !important;
+        line-height: 1.7 !important;
+        text-align: center !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .contact-decoration {
+        width: 100% !important;
+        height: 180px !important;
+        overflow: hidden !important;
+    }
+
+    .contact-decoration img {
+        width: 150px !important;
+        height: 180px !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+        transform: none !important;
+    }
+
+    /* GUESTBOOK MOBILE LAYOUT */
+
+    .guestbook-section {
+        display: block !important;
+        width: calc(100% - 30px) !important;
+        max-width: 500px !important;
+        margin: 30px auto !important;
+        padding: 28px 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    .guestbook-heading {
+        width: 100% !important;
+        text-align: center !important;
+        margin-bottom: 25px !important;
+    }
+
+    .guestbook-heading h1 {
+        font-size: clamp(23px, 6vw, 29px) !important;
+        line-height: 1.35 !important;
+        overflow-wrap: break-word !important;
+    }
+
+    .guestbook-heading p {
+        font-size: 12px !important;
+        line-height: 1.7 !important;
+    }
+
+    .guestbook-form {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    .guestbook-form label {
+        display: block !important;
+        font-size: 12px !important;
+        margin-top: 10px !important;
+    }
+
+    .guestbook-form input,
+    .guestbook-form textarea {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        font-size: 14px !important;
+        padding: 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    .guestbook-form textarea {
+        min-height: 120px !important;
+    }
+
+    .guestbook-form button {
+        display: block !important;
+        width: 100% !important;
+        font-size: 12px !important;
+        padding: 14px 8px !important;
+    }
+
+    .guestbook-status,
+    .guestbook-privacy {
+        font-size: 11px !important;
+        line-height: 1.6 !important;
+        text-align: center !important;
+    }
+}
