@@ -10,8 +10,6 @@
 
 <body class="contact-page">
 
-    <body class="journey-body">
-
     <header class="main-header">
         <a href="index.html" class="site-name">MY DIGITAL DIARY</a>
 
@@ -35,32 +33,136 @@
             </p>
         </div>
 
-       
-<div class="contact-details">
-    <p>0981-261-3873</p>
-    <p> aisat.mingo.235888@gmail.com</p>
-    <p>
-        FB:
-        <a href="https://www.facebook.com/iyapottt"
-           target="_blank">
-            Iya Mingo
-        </a>
-    </p>
-    <p>
-        INSTA:
-        <a href="https://www.instagram.com/_yanuggies/"
-           target="_blank">
-            _yanuggies
-        </a>
-    </p>
-</div>
+        <div class="contact-details">
+            <p>0981-261-3873</p>
+            <p>aisat.mingo.235888@gmail.com</p>
 
+            <p>
+                FB:
+                <a href="https://www.facebook.com/iyapottt" target="_blank" rel="noopener">
+                    Iya Mingo
+                </a>
+            </p>
+
+            <p>
+                INSTA:
+                <a href="https://www.instagram.com/_yanuggies/" target="_blank" rel="noopener">
+                    _yanuggies
+                </a>
+            </p>
+        </div>
 
         <div class="contact-decoration">
             <img src="images/telephone.png" alt="Vintage Telephone">
         </div>
 
     </main>
+
+    <!-- PRIVATE DIGITAL GUESTBOOK -->
+    <section class="guestbook-section">
+
+        <div class="guestbook-heading">
+            <p class="guestbook-small-title">A LITTLE SPACE FOR YOUR THOUGHTS</p>
+            <h1>♡ Leave a Little Note ♡</h1>
+            <p>
+                Thank you for visiting my little corner of the internet.
+                I'd love to hear from you!
+            </p>
+        </div>
+
+        <form id="guestbookForm" class="guestbook-form">
+
+            <label for="guestName">Your Name</label>
+            <input
+                type="text"
+                id="guestName"
+                name="name"
+                placeholder="What should I call you?"
+                maxlength="100"
+                required
+            >
+
+            <label for="guestDate">Date</label>
+            <input
+                type="date"
+                id="guestDate"
+                name="date"
+                required
+            >
+
+            <label for="guestMessage">Your Little Message</label>
+            <textarea
+                id="guestMessage"
+                name="message"
+                rows="5"
+                placeholder="Write something nice..."
+                maxlength="2000"
+                required
+            ></textarea>
+
+            <button type="submit" id="guestbookSubmit">
+                SIGN MY GUESTBOOK ♡
+            </button>
+
+            <p id="guestbookStatus" class="guestbook-status" aria-live="polite"></p>
+
+            <p class="guestbook-privacy">
+                ♡ Your message will be sent privately to the website owner.
+                It will not be displayed publicly.
+            </p>
+
+        </form>
+
+    </section>
+
+    <script>
+        const GUESTBOOK_URL = "https://script.google.com/macros/s/AKfycby-CTmZMqWrsDEozzkvP4v84XYcUP9gBS99_1HkDmTBrVpoFOzViKkNIkgCgIIMkZxP/exec";
+
+        const guestbookForm = document.getElementById("guestbookForm");
+        const guestbookStatus = document.getElementById("guestbookStatus");
+        const submitButton = document.getElementById("guestbookSubmit");
+        const dateField = document.getElementById("guestDate");
+
+        // Automatically fill in today's date.
+        dateField.value = new Date().toLocaleDateString("en-CA");
+
+        guestbookForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            submitButton.disabled = true;
+            submitButton.textContent = "SENDING YOUR NOTE...";
+            guestbookStatus.textContent = "";
+
+            const formData = new FormData(guestbookForm);
+            const data = new URLSearchParams();
+
+            for (const [key, value] of formData.entries()) {
+                data.append(key, value);
+            }
+
+            try {
+                await fetch(GUESTBOOK_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: data
+                });
+
+                guestbookStatus.textContent =
+                    "Thank you for leaving a little note! ♡";
+
+                guestbookForm.reset();
+                dateField.value = new Date().toLocaleDateString("en-CA");
+
+            } catch (error) {
+                guestbookStatus.textContent =
+                    "Something went wrong. Please try again.";
+
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "SIGN MY GUESTBOOK ♡";
+            }
+        });
+    </script>
 
 </body>
 </html>

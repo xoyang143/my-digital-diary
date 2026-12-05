@@ -1493,3 +1493,129 @@ body {
 #nextSong {
     font-size: 14px;
 }
+
+/* ==============================
+   PRIVATE DIGITAL GUESTBOOK
+================================ */
+
+.guestbook-section {
+    width: min(680px, 90%);
+    margin: 70px auto;
+    padding: 45px 35px;
+    background: #fff8fb;
+    border: 1px solid #e8c7d5;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(120, 70, 90, 0.10);
+    box-sizing: border-box;
+}
+
+.guestbook-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.guestbook-small-title {
+    color: #b77b96;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.guestbook-heading h1 {
+    color: #a75e7e;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 12px 0;
+}
+
+.guestbook-heading > p:last-child {
+    color: #806b75;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.guestbook-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.guestbook-form label {
+    color: #87566e;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+    width: 100%;
+    padding: 13px 14px;
+    box-sizing: border-box;
+    border: 1px solid #e5c5d3;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #59434e;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.guestbook-form input:focus,
+.guestbook-form textarea:focus {
+    border-color: #c47d9e;
+    box-shadow: 0 0 0 3px rgba(196, 125, 158, 0.12);
+}
+
+.guestbook-form textarea {
+    resize: vertical;
+}
+
+.guestbook-form button {
+    margin-top: 15px;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background: #c47d9e;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.guestbook-form button:hover {
+    background: #a75e7e;
+}
+
+.guestbook-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.guestbook-status {
+    min-height: 20px;
+    text-align: center;
+    color: #a75e7e;
+    font-size: 14px;
+}
+
+.guestbook-privacy {
+    color: #9b8790;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .guestbook-section {
+        margin: 40px auto;
+        padding: 30px 20px;
+    }
+
+    .guestbook-heading h1 {
+        font-size: 25px;
+    }
+}
